@@ -5,7 +5,8 @@
 ### Mohammed Muzaffar
 
 **Founder & Engineer, [Auric](https://auric.cx)** — the continuity layer for AI-assisted work
-CS @ CVR College of Engineering · AI & Data Science @ BITS Pilani *(in parallel)* · Hyderabad, India
+
+<sub>CS @ CVR College of Engineering · AI & Data Science @ BITS Pilani *(in parallel)* · Hyderabad, India</sub>
 
 <br/>
 
@@ -27,11 +28,7 @@ Long-term I'm heading toward **agentic systems that reason over financial data a
 
 ## Currently building
 
-<table>
-<tr>
-<td width="55%" valign="top">
-
-### <img src="https://auric.cx/auric-logo.png" width="18"/> [Auric](https://auric.cx) — continuity for AI-assisted work
+### <img src="https://auric.cx/auric-logo.png" width="18" align="center"/> [Auric](https://auric.cx) — continuity for AI-assisted work
 
 Every AI session starts in the dark. Your assistant meets your project for the first time, again — the goal, the constraints, the decisions you already made, what you'd ruled out, all gone the moment the window closed.
 
@@ -43,23 +40,16 @@ Every other AI memory layer remembers what was *said*, locked inside one tool. W
 
 **Private beta live** · Local-first, append-only, no AI in the read path, nothing phoned home.
 
-</td>
-<td width="45%" valign="top">
-
-**My work on it**
+**What I've shipped on it**
 
 | | |
 |---|---|
 | **ADR-0027** | Event-stream compaction with projection-safe pinning — bounded the last two unbounded tables with row-identical cold-archive |
 | **ADR-0031** | Fixed a dead first-run in the invite flow — shipped tarball + license key path |
-| **MCP** | First-class Cursor registration + a CI guard so shipped example configs can't rot |
+| **MCP** | First-class Cursor registration, plus a CI guard so shipped example configs can't rot |
 | **Engine** | Architecture frozen under ADR-0019 · 21 ADRs · PRD v3.1 |
 
-Production infrastructure I've built alongside it: NextAuth v5 + Google OAuth + WebAuthn, TimescaleDB hypertables, OpenTelemetry → Sentry → Grafana, staging/prod CD pipelines, Storybook with PR previews.
-
-</td>
-</tr>
-</table>
+Production infrastructure built alongside it: NextAuth v5 + Google OAuth + WebAuthn, TimescaleDB hypertables, OpenTelemetry → Sentry → Grafana, staging/prod CD pipelines, Storybook with PR previews.
 
 ---
 
@@ -112,7 +102,7 @@ whisper.cpp, faster-whisper, Parakeet TDT 0.6B and Canary-Qwen 2.5B — four gen
 | parakeet | 3.4 s | **229 ms** | **10.0×** | 13.9% | 949 MB | +0 MiB |
 | canary-qwen | 65.4 s | 446 ms | 5.9× | 10.3% | n/a *(WSL)* | +5153 MiB |
 
-**The finding:** Parakeet runs on **CPU** and still beats every GPU engine on speed — 229 ms, 10× real-time. But its 13.9% WER is almost entirely developer vocabulary (`kubectl` → *"QBTL"*, `docker` → *"Duck or"*), which makes it the wrong default for a coding assistant despite the speed. Fast and wrong about the words you actually say.
+**The finding:** Parakeet runs on **CPU** and still beats every GPU engine on speed — 229 ms, 10× real-time. But its 13.9% WER is almost entirely developer vocabulary (`kubectl` → *"QBTL"*, `docker` → *"Duck or"*), which makes it the wrong default for a coding assistant despite the speed. Fast, and wrong about the words you actually say.
 
 Every number was measured on a published reference machine, spec'd down to the CUDA runtime and driver version. Benchmarks without that are opinions.
 
@@ -130,16 +120,16 @@ Built for the **OpenEnv / Meta PyTorch Hackathon**. Drops an AI agent into a sim
 
 ---
 
-## The dashboard
+## Activity
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Muzaffar-codes07&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&title_color=D4AF37&icon_color=D4AF37&text_color=c9d1d9&bg_color=0a0b0d" alt="GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Muzaffar-codes07&layout=compact&langs_count=8&hide_border=true&title_color=D4AF37&text_color=c9d1d9&bg_color=0a0b0d" alt="Top languages" />
-
-<img height="165" src="https://streak-stats.demolab.com?user=Muzaffar-codes07&hide_border=true&background=0a0b0d&stroke=1c1f26&ring=D4AF37&fire=D4AF37&currStreakLabel=D4AF37&sideLabels=c9d1d9&currStreakNum=c9d1d9&sideNums=c9d1d9&dates=8b949e" alt="Streak" />
-
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=Muzaffar-codes07&bg_color=0a0b0d&color=c9d1d9&line=D4AF37&point=D4AF37&area=true&area_color=D4AF37&hide_border=true" alt="Contribution graph" />
+
+<br/>
+
+<img height="160" src="https://github-readme-stats.vercel.app/api?username=Muzaffar-codes07&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&title_color=D4AF37&icon_color=D4AF37&text_color=c9d1d9&bg_color=0a0b0d&cache_seconds=86400" alt="GitHub stats" />
+<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Muzaffar-codes07&layout=compact&langs_count=8&hide_border=true&title_color=D4AF37&text_color=c9d1d9&bg_color=0a0b0d&cache_seconds=86400" alt="Top languages" />
 
 </div>
 
