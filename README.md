@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=26&pause=1200&color=D4AF37&center=true&vCenter=true&width=680&lines=Git+remembers+your+code.;Auric+remembers+your+project.;Building+the+continuity+layer+for+AI-assisted+work." alt="Git remembers your code. Auric remembers your project." />
-
 ### Mohammed Muzaffar
 
 **Founder & Engineer, [Auric](https://auric.cx)** — the continuity layer for AI-assisted work
@@ -38,18 +36,19 @@ Every other AI memory layer remembers what was *said*, locked inside one tool. W
 
 > *Git tells you what changed. Auric tells you why it changed.*
 
-**Private beta live** · Local-first, append-only, no AI in the read path, nothing phoned home.
+**The hard part isn't storage — it's trust.** A memory layer that quietly becomes a second source of truth is worse than no memory at all. So: nothing is generated on the read path, every surfaced item traces back to the evidence that produced it, history is append-only and never rewritten, and read latency stays flat as a project's history grows. If it can't show you why it surfaced something, it doesn't surface it.
 
-**What I've shipped on it**
+**Private beta** · local-first · nothing phoned home.
 
-| | |
-|---|---|
-| **ADR-0027** | Event-stream compaction with projection-safe pinning — bounded the last two unbounded tables with row-identical cold-archive |
-| **ADR-0031** | Fixed a dead first-run in the invite flow — shipped tarball + license key path |
-| **MCP** | First-class Cursor registration, plus a CI guard so shipped example configs can't rot |
-| **Engine** | Architecture frozen under ADR-0019 · 21 ADRs · PRD v3.1 |
+<br/>
 
-Production infrastructure built alongside it: NextAuth v5 + Google OAuth + WebAuthn, TimescaleDB hypertables, OpenTelemetry → Sentry → Grafana, staging/prod CD pipelines, Storybook with PR previews.
+### MCP & agent infrastructure
+
+Most MCP servers are a few hundred lines wrapping one API. I've shipped a production one: a frozen, versioned tool surface served over both stdio and HTTP, with client SDKs in TypeScript and Python, a contract test suite that fails the build if the surface drifts, and CI guards so shipped example configs can't silently rot. Registered and running in Claude Code, Cursor, and Codex.
+
+**[graphify](https://github.com/Muzaffar-codes07/graphify)** — the public one. Point it at a folder — code, SQL schemas, R scripts, shell, docs, papers, images, video — and it builds a queryable knowledge graph. App code, database schema and infrastructure end up in one graph, so you can ask questions that cross all three. Works as a skill in Claude Code, Codex, OpenCode, Cursor and Gemini CLI.
+
+**Available for contract work** on MCP servers, agent tooling, and evaluation harnesses.
 
 ---
 
@@ -63,19 +62,12 @@ This inverts it. **The grain shape isn't parameterised at all** — it's the zer
 
 Independent Python reimplementation of Li et al., *Aerospace* **2022**, 9(10), 552. It reproduces the paper and slightly exceeds its reported fit.
 
-<details>
-<summary><b>The part I'm actually proud of</b> — how it was built, and the number I retracted</summary>
-
-<br/>
-
-Seven stages, each with a **hard quantitative gate that had to pass before the next stage was written**. Every gate is a checked-in, re-runnable script — `verify_stage*.py` is the executable specification.
+**How it was built, and the number I retracted.** Seven stages, each with a hard quantitative gate that had to pass before the next stage was written. Every gate is a checked-in, re-runnable script — `verify_stage*.py` is the executable specification.
 
 | Stage | Gate | Result |
 |---|---|---|
-| 0 · Environment | scikit-fem Poisson < 1e-6 | `4.4e-16` ✅ |
 | 2d · **φ-PEF validation** | vs body-fitted PEF < 1% nodal | **0.63% max, 0.37% L2** ✅ |
 | 4 · Pre-training | MSE ~1e-7…1e-8 *(paper: 3.89e-9)* | **5.998e-9** ✅ |
-| 6 · GA loop | monotone best-fitness; tube→star morphology | ✅ |
 
 Stage 2d is the one that matters: I validated the solver against an **independent body-fitted reference** before trusting it anywhere else.
 
@@ -84,8 +76,6 @@ Then, partway in, the fit looked stuck below the paper at ~0.89 and appeared to 
 I also **declined to complete the paper's second benchmark**. Its star grain isn't recoverable from the published figure — the readable dimensions underdetermine it, and pinning burnout web forces the initial perimeter 50% too high. That's a target-acquisition limit, not a method failure, and guessing a textbook star would have silently substituted a different grain. The contradiction is demonstrated in code rather than asserted.
 
 I'd rather publish the boring correct number than the flattering one.
-
-</details>
 
 `Python` · `scikit-fem` · `pymoo` · `numerical PDEs` · `level-set methods` · `genetic algorithms`
 
@@ -117,21 +107,6 @@ Built for the **OpenEnv / Meta PyTorch Hackathon**. Drops an AI agent into a sim
 **No LLM judges.** Every command is intercepted by a Python state machine — no real syscall ever executes — and reward is computed deterministically from final system state. Same run, same score, every time, on any machine. Scoring an agent with another model is how you get a benchmark that measures the judge.
 
 `FastAPI` · `Pydantic` · `Docker` · `agent evaluation` · `RL environments`
-
----
-
-## Activity
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Muzaffar-codes07&bg_color=0a0b0d&color=c9d1d9&line=D4AF37&point=D4AF37&area=true&area_color=D4AF37&hide_border=true" alt="Contribution graph" />
-
-<br/>
-
-<img height="160" src="https://github-readme-stats.vercel.app/api?username=Muzaffar-codes07&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&title_color=D4AF37&icon_color=D4AF37&text_color=c9d1d9&bg_color=0a0b0d&cache_seconds=86400" alt="GitHub stats" />
-<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Muzaffar-codes07&layout=compact&langs_count=8&hide_border=true&title_color=D4AF37&text_color=c9d1d9&bg_color=0a0b0d&cache_seconds=86400" alt="Top languages" />
-
-</div>
 
 ---
 
@@ -175,7 +150,11 @@ Built for the **OpenEnv / Meta PyTorch Hackathon**. Drops an AI agent into a sim
 
 <div align="center">
 
-**Always up for talking to people building agent infrastructure, developer tooling, or anything in the ML-systems × quant-finance overlap.**
+**Open to contract work** — MCP servers, agent infrastructure, evaluation harnesses, and ML-systems work where the measurement has to hold up.
+
+<sub>Currently at CVR + BITS Pilani, so part-time and remote.</sub>
+
+<br/>
 
 [auric.cx](https://auric.cx) · [LinkedIn](https://www.linkedin.com/in/mohd-muzaffar/) · [muzaffarjune@gmail.com](mailto:muzaffarjune@gmail.com)
 
