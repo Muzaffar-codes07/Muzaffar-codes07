@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 4" width="880" height="4" role="presentation" aria-hidden="true">
+  <style>
+    @keyframes sweep { 0% { transform: translateX(-140px); } 100% { transform: translateX(880px); } }
+    .pulse { animation: sweep 7s cubic-bezier(.5,0,.5,1) infinite; }
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0; } }
+  </style>
+  <defs>
+    <linearGradient id="p" x1="0" x2="1">
+      <stop offset="0"  stop-color="#D4AF37" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#D4AF37" stop-opacity=".85"/>
+      <stop offset="1"  stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect y="1.5" width="880" height="1" fill="#D4AF37" fill-opacity=".16"/>
+  <rect class="pulse" y="1" width="140" height="2" rx="1" fill="url(#p)"/>
+</svg>

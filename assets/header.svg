@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 176" width="880" height="176" role="img" aria-label="Mohammed Muzaffar — founder and engineer at Auric. A convergence sweep settling on COD 0.967.">
+  <title>Mohammed Muzaffar — I build systems, then try hard to prove they're wrong.</title>
+  <style>
+    .bg    { fill: #0a0b0d; }
+    .edge  { fill: none; stroke: #D4AF37; stroke-opacity: .20; }
+    .name  { fill: #D4AF37; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+             font-size: 25px; font-weight: 600; letter-spacing: 2.6px; }
+    .role  { fill: #6e7681; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+             font-size: 11px; letter-spacing: 1.5px; }
+    .tag   { fill: #c9d1d9; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+             font-size: 13.5px; }
+    .lbl   { fill: #6e7681; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+             font-size: 9.5px; letter-spacing: 1.3px; }
+    .val   { fill: #D4AF37; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+             font-size: 15px; font-weight: 600; }
+    .axis  { stroke: #21262d; stroke-width: 1; }
+    .target{ stroke: #D4AF37; stroke-width: 1; stroke-opacity: .35; stroke-dasharray: 3 4; }
+    .curve { fill: none; stroke: #D4AF37; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .pt    { fill: #0a0b0d; stroke: #D4AF37; stroke-width: 1.8; }
+
+    @keyframes rise  { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+    @keyframes wipe  { from { width: 0; } to { width: 268px; } }
+    @keyframes drawc { from { stroke-dashoffset: 232; } to { stroke-dashoffset: 0; } }
+
+    /* one 15s loop: the taglines keep exploring */
+    @keyframes t1 { 0%{opacity:0} 3%{opacity:1} 28%{opacity:1} 31%{opacity:0} 100%{opacity:0} }
+    @keyframes t2 { 0%{opacity:0} 31%{opacity:0} 34%{opacity:1} 61%{opacity:1} 64%{opacity:0} 100%{opacity:0} }
+    @keyframes t3 { 0%{opacity:0} 64%{opacity:0} 67%{opacity:1} 94%{opacity:1} 97%{opacity:0} 100%{opacity:0} }
+
+    /* one 4.2s pass: the measurement converges, then holds */
+    @keyframes s1 { 0%{opacity:0} 8%{opacity:1} 20%{opacity:1} 27%{opacity:0} 100%{opacity:0} }
+    @keyframes s2 { 0%{opacity:0} 25%{opacity:0} 30%{opacity:1} 45%{opacity:1} 52%{opacity:0} 100%{opacity:0} }
+    @keyframes s3 { 0%{opacity:0} 50%{opacity:0} 55%{opacity:1} 70%{opacity:1} 77%{opacity:0} 100%{opacity:0} }
+    @keyframes s4 { 0%{opacity:0} 75%{opacity:0} 80%{opacity:1} 100%{opacity:1} }
+    @keyframes pop { 0%{opacity:0} 100%{opacity:1} }
+
+    .n-anim  { animation: rise .8s cubic-bezier(.2,.7,.3,1) both; }
+    .r-anim  { animation: rise .8s .12s cubic-bezier(.2,.7,.3,1) both; }
+    .u-anim  { animation: wipe 1s .3s cubic-bezier(.2,.7,.3,1) both; }
+    .c-anim  { animation: drawc 3.4s .45s cubic-bezier(.3,.6,.2,1) both; }
+    .g-anim  { animation: rise .8s .25s cubic-bezier(.2,.7,.3,1) both; }
+
+    .tg1 { animation: t1 15s linear infinite; }
+    .tg2 { animation: t2 15s linear infinite; }
+    .tg3 { animation: t3 15s linear infinite; }
+
+    .sv1 { animation: s1 4.2s .45s linear both; }
+    .sv2 { animation: s2 4.2s .45s linear both; }
+    .sv3 { animation: s3 4.2s .45s linear both; }
+    .sv4 { animation: s4 4.2s .45s linear both; }
+
+    .p1 { animation: pop .3s .70s linear both; }
+    .p2 { animation: pop .3s 1.65s linear both; }
+    .p3 { animation: pop .3s 2.65s linear both; }
+    .p4 { animation: pop .3s 3.65s linear both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .n-anim, .r-anim, .g-anim { animation: none; opacity: 1; transform: none; }
+      .u-anim { animation: none; width: 268px; }
+      .c-anim { animation: none; stroke-dashoffset: 0; }
+      .tg1 { animation: none; opacity: 1; }
+      .tg2, .tg3, .sv1, .sv2, .sv3 { animation: none; opacity: 0; }
+      .sv4, .p1, .p2, .p3, .p4 { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <rect class="bg" width="880" height="176" rx="12"/>
+  <rect class="edge" x=".5" y=".5" width="879" height="175" rx="11.5"/>
+
+  <!-- identity -->
+  <g class="n-anim">
+    <text class="name" x="40" y="58">MOHAMMED MUZAFFAR</text>
+  </g>
+  <rect class="u-anim" x="40" y="70" height="1.5" fill="#D4AF37" fill-opacity=".55"/>
+  <g class="r-anim">
+    <text class="role" x="40" y="92">FOUNDER &amp; ENGINEER · AURIC</text>
+  </g>
+
+  <!-- the curiosity half: three lines, always rotating -->
+  <text class="tag tg1" x="40" y="130">I build systems, then try hard to prove they're wrong.</text>
+  <text class="tag tg2" x="40" y="130">Deterministic graders over LLM judges.</text>
+  <text class="tag tg3" x="40" y="130">Independent validation before I believe my own solver.</text>
+
+  <!-- the professionalism half: a real convergence sweep that settles and holds -->
+  <g class="g-anim">
+    <text class="lbl" x="600" y="34">CONVERGENCE SWEEP</text>
+    <line class="axis" x1="600" y1="132" x2="846" y2="132"/>
+    <line class="axis" x1="600" y1="44"  x2="600" y2="132"/>
+    <line class="target" x1="604" y1="60" x2="846" y2="60"/>
+
+    <polyline class="curve c-anim" points="612,120 682,84 752,68 822,60" stroke-dasharray="232"/>
+
+    <circle class="pt p1" cx="612" cy="120" r="3.4"/>
+    <circle class="pt p2" cx="682" cy="84"  r="3.4"/>
+    <circle class="pt p3" cx="752" cy="68"  r="3.4"/>
+    <circle class="pt p4" cx="822" cy="60"  r="4.2"/>
+
+    <text class="val sv1" x="600" y="156">COD 0.891  ·  n=20</text>
+    <text class="val sv2" x="600" y="156">COD 0.947  ·  n=80</text>
+    <text class="val sv3" x="600" y="156">COD 0.960  ·  n=200</text>
+    <text class="val sv4" x="600" y="156">COD 0.967  ·  n≥1600</text>
+  </g>
+</svg>

@@ -1,8 +1,8 @@
 <div align="center">
 
-### Mohammed Muzaffar
+<img src="./assets/header.svg" alt="Mohammed Muzaffar — Founder & Engineer, Auric. I build systems, then try hard to prove they're wrong." width="880"/>
 
-**Founder & Engineer, [Auric](https://auric.cx)** — the continuity layer for AI-assisted work
+<sub>the continuity layer for AI-assisted work · [auric.cx](https://auric.cx)</sub>
 
 <sub>CS @ CVR College of Engineering · AI & Data Science @ BITS Pilani *(in parallel)* · Hyderabad, India</sub>
 
@@ -50,7 +50,7 @@ Most MCP servers are a few hundred lines wrapping one API. I've shipped a produc
 
 **Available for contract work** on MCP servers, agent tooling, and evaluation harnesses.
 
----
+<div align="center"><img src="./assets/rule.svg" alt="" width="880"/></div>
 
 ## Selected work
 
@@ -108,7 +108,7 @@ Built for the **OpenEnv / Meta PyTorch Hackathon**. Drops an AI agent into a sim
 
 `FastAPI` · `Pydantic` · `Docker` · `agent evaluation` · `RL environments`
 
----
+<div align="center"><img src="./assets/rule.svg" alt="" width="880"/></div>
 
 ## What I'm interested in
 
