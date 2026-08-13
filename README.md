@@ -32,6 +32,8 @@ Every AI session starts in the dark. Your assistant meets your project for the f
 
 Auric keeps the **state of the work**, not the transcript. A typed continuity graph, read over MCP, that rehydrates in under a second across Claude, Cursor, and Codex.
 
+<div align="center"><img src="./assets/continuity.svg" alt="Across a session boundary: without a continuity layer the project state is lost and the next session starts empty; with Auric the state is carried across intact." width="880"/></div>
+
 Every other AI memory layer remembers what was *said*, locked inside one tool. Work runs on **state**: what you're trying to prove, what's blocking you, what's next.
 
 > *Git tells you what changed. Auric tells you why it changed.*

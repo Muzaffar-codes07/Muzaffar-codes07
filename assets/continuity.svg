@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 156" width="880" height="156" role="img" aria-label="Across a session boundary: without a continuity layer the project state is lost and the next session starts empty; with Auric the state is carried across intact.">
+  <title>What survives a session boundary</title>
+  <style>
+    .bg    { fill: #0a0b0d; }
+    .edge  { fill: none; stroke: #D4AF37; stroke-opacity: .20; }
+    .lbl   { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+             font-size: 9.5px; letter-spacing: 1.4px; }
+    .dim   { fill: #6e7681; }
+    .gold  { fill: #D4AF37; }
+    .link  { fill: none; stroke-width: 1.2; }
+    .l-dim { stroke: #30363d; }
+    .l-gold{ stroke: #D4AF37; stroke-opacity: .55; }
+    .n-dim { fill: #0a0b0d; stroke: #8b949e; stroke-width: 1.6; }
+    .n-gold{ fill: #0a0b0d; stroke: #D4AF37; stroke-width: 1.8; }
+    .ghost { fill: none; stroke: #30363d; stroke-width: 1.2; stroke-dasharray: 2 3; }
+    .bnd   { stroke: #6e7681; stroke-width: 1; stroke-dasharray: 3 4; }
+
+    /* one 9s loop */
+    @keyframes inA  { 0%{opacity:0} 4%{opacity:1} 26%{opacity:1} 33%{opacity:0} 100%{opacity:0} }
+    @keyframes inB  { 0%{opacity:0} 7%{opacity:1} 26%{opacity:1} 33%{opacity:0} 100%{opacity:0} }
+    @keyframes inC  { 0%{opacity:0} 10%{opacity:1} 26%{opacity:1} 33%{opacity:0} 100%{opacity:0} }
+    @keyframes inD  { 0%{opacity:0} 13%{opacity:1} 26%{opacity:1} 33%{opacity:0} 100%{opacity:0} }
+
+    @keyframes keepA{ 0%{opacity:0} 4%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes keepB{ 0%{opacity:0} 7%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes keepC{ 0%{opacity:0} 10%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes keepD{ 0%{opacity:0} 13%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+
+    @keyframes flash{ 0%{opacity:0} 22%{opacity:0} 27%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes carry{ 0%{stroke-dashoffset:300; opacity:0} 27%{stroke-dashoffset:300; opacity:1}
+                      52%{stroke-dashoffset:0; opacity:1} 94%{stroke-dashoffset:0; opacity:1} 100%{opacity:0} }
+
+    @keyframes outA { 0%{opacity:0} 46%{opacity:0} 52%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes outB { 0%{opacity:0} 51%{opacity:0} 57%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes outC { 0%{opacity:0} 56%{opacity:0} 62%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes outD { 0%{opacity:0} 61%{opacity:0} 67%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+    @keyframes note { 0%{opacity:0} 62%{opacity:0} 70%{opacity:1} 94%{opacity:1} 100%{opacity:0} }
+
+    .a1{animation:inA 9s linear infinite}   .a2{animation:inB 9s linear infinite}
+    .a3{animation:inC 9s linear infinite}   .a4{animation:inD 9s linear infinite}
+    .b1{animation:keepA 9s linear infinite} .b2{animation:keepB 9s linear infinite}
+    .b3{animation:keepC 9s linear infinite} .b4{animation:keepD 9s linear infinite}
+    .fl{animation:flash 9s linear infinite}
+    .cy{animation:carry 9s cubic-bezier(.4,.1,.2,1) infinite}
+    .c1{animation:outA 9s linear infinite}  .c2{animation:outB 9s linear infinite}
+    .c3{animation:outC 9s linear infinite}  .c4{animation:outD 9s linear infinite}
+    .nt{animation:note 9s linear infinite}
+
+    @media (prefers-reduced-motion: reduce) {
+      .a1,.a2,.a3,.a4 { animation: none; opacity: 0; }
+      .b1,.b2,.b3,.b4,.fl,.c1,.c2,.c3,.c4,.nt { animation: none; opacity: 1; }
+      .cy { animation: none; opacity: 1; stroke-dashoffset: 0; }
+    }
+  </style>
+
+  <rect class="bg" width="880" height="156" rx="12"/>
+  <rect class="edge" x=".5" y=".5" width="879" height="155" rx="11.5"/>
+
+  <!-- session boundary -->
+  <line class="bnd" x1="452" y1="34" x2="452" y2="132"/>
+  <text class="lbl dim" x="452" y="24" text-anchor="middle">SESSION ENDS</text>
+
+  <!-- row 1 · without a continuity layer -->
+  <text class="lbl dim" x="32" y="62">WITHOUT</text>
+  <polyline class="link l-dim a1" points="180,58 240,58 300,58 360,58"/>
+  <circle class="n-dim a1" cx="180" cy="58" r="4"/>
+  <circle class="n-dim a2" cx="240" cy="58" r="4"/>
+  <circle class="n-dim a3" cx="300" cy="58" r="4"/>
+  <circle class="n-dim a4" cx="360" cy="58" r="4"/>
+
+  <circle class="ghost fl" cx="545" cy="58" r="4"/>
+  <circle class="ghost fl" cx="600" cy="58" r="4"/>
+  <circle class="ghost fl" cx="655" cy="58" r="4"/>
+  <circle class="ghost fl" cx="710" cy="58" r="4"/>
+  <text class="lbl dim fl" x="750" y="62">STARTS EMPTY</text>
+
+  <!-- row 2 · with Auric -->
+  <text class="lbl gold" x="32" y="118">WITH AURIC</text>
+  <polyline class="link l-gold b1" points="180,114 240,114 300,114 360,114"/>
+  <circle class="n-gold b1" cx="180" cy="114" r="4"/>
+  <circle class="n-gold b2" cx="240" cy="114" r="4"/>
+  <circle class="n-gold b3" cx="300" cy="114" r="4"/>
+  <circle class="n-gold b4" cx="360" cy="114" r="4"/>
+
+  <path class="link l-gold cy" d="M360,114 L710,114" stroke-dasharray="300"/>
+  <circle class="n-gold c1" cx="545" cy="114" r="4"/>
+  <circle class="n-gold c2" cx="600" cy="114" r="4"/>
+  <circle class="n-gold c3" cx="655" cy="114" r="4"/>
+  <circle class="n-gold c4" cx="710" cy="114" r="4"/>
+  <text class="lbl gold nt" x="750" y="118">STATE INTACT</text>
+</svg>
